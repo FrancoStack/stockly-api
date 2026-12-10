@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:8080/api/products
+@productId = 1
+
+### Criar produto (use o ID retornado nas próximas requisições)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{"name":"Mouse","price":89.90,"quantity":20}
+
+### Listar produtos
+GET {{baseUrl}}
+
+### Buscar por nome
+GET {{baseUrl}}?name=mouse
+
+### Buscar por ID
+GET {{baseUrl}}/{{productId}}
+
+### Alterar nome e preço
+PUT {{baseUrl}}/{{productId}}
+Content-Type: application/json
+
+{"name":"Mouse sem fio","price":99.90}
+
+### Entrada de estoque
+PATCH {{baseUrl}}/{{productId}}/stock
+Content-Type: application/json
+
+{"change":10}
+
+### Saída de estoque
+PATCH {{baseUrl}}/{{productId}}/stock
+Content-Type: application/json
+
+{"change":-5}
+
+### Estoque insuficiente (em um banco de exemplo)
+PATCH {{baseUrl}}/{{productId}}/stock
+Content-Type: application/json
+
+{"change":-1000}
+
+### Excluir produto
+DELETE {{baseUrl}}/{{productId}}
